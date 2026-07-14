@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temperature & Humidity Monitor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f0f8ff;
+            text-align:center;
+            margin:0;
+        }
+
+        header{
+            background:#009688;
+            color:white;
+            padding:20px;
+        }
+
+        .container{
+            margin-top:40px;
+        }
+
+        .card{
+            display:inline-block;
+            width:280px;
+            background:white;
+            margin:20px;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            color:#444;
+        }
+
+        .value{
+            font-size:40px;
+            color:#009688;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌡 Temperature & Humidity Monitor</h1>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>🌡 Temperature</h2>
+        <div class="value" id="temp">28°C</div>
+    </div>
+
+    <div class="card">
+        <h2>💧 Humidity</h2>
+        <div class="value" id="hum">65%</div>
+    </div>
+
+</div>
+
+<script>
+    // Sample values (replace with sensor data from ESP8266/ESP32)
+    let temperature = 28;
+    let humidity = 65;
+
+    setInterval(() => {
+        document.getElementById("temp").innerHTML = temperature + "°C";
+        document.getElementById("hum").innerHTML = humidity + "%";
+    }, 1000);
+</script>
+
+</body>
+</html>
